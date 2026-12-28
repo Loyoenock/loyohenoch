@@ -122,7 +122,7 @@ export function SiteFooter({
 
             <div className="flex items-center gap-4 text-caption text-[var(--color-text-inverse-muted)]">
               <p>
-                © <CopyrightYear /> LoyohEnoch. All rights reserved.
+                <CopyrightYear />
               </p>
               <Link
                 href="/privacy"

@@ -32,7 +32,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${openSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]"
+      >
         {children}
       </body>
     </html>

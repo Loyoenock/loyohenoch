@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+const emptySubscribe = () => () => {};
+
 /**
  * Renders the current copyright year without calling `new Date()` during
  * Next.js 16 cacheComponents server prerendering.
@@ -11,11 +13,15 @@ export function CopyrightYear({
 }: {
   fallbackYear?: number;
 }) {
-  const [year, setYear] = React.useState<number>(fallbackYear);
+  const year = React.useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => fallbackYear
+  );
 
-  React.useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  return <span suppressHydrationWarning>{year}</span>;
+  return (
+    <span suppressHydrationWarning>
+      © {year} LoyohEnoch. All rights reserved.
+    </span>
+  );
 }
