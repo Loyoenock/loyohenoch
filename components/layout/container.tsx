@@ -1,0 +1,23 @@
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+/**
+ * Centered layout container constrained to the approved 1200px max width.
+ */
+export function Container({ className, children, ...props }: ContainerProps) {
+  return (
+    <div
+      className={cn(
+        "mx-auto w-full max-w-[var(--layout-max-width)] px-4 sm:px-6 lg:px-8",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
